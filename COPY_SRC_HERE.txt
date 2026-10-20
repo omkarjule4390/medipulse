@@ -1,0 +1,11 @@
+Tujhya laptop madhun MediPulse cha "src" folder ithe copy kar, mhanje asa disla pahije:
+
+medipulse/
+  src/main/java/...
+  src/main/resources/...   (application*.properties, db/migration, static/)
+  src/test/...
+  .mvn/   postman/         (asel tar copy kar)
+  pom.xml  Dockerfile  render.yaml ...
+
+"target" folder copy karu nako.
+Copy zalyavar ha COPY_SRC_HERE.txt delete kar.

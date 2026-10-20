@@ -1,0 +1,24 @@
+# Render Blueprint: MediPulse web service (Docker).
+# Database = external free Postgres (Neon). Render will ask you to paste
+# DB_URL, DB_USERNAME and DB_PASSWORD when you deploy (sync: false).
+services:
+  - type: web
+    name: medipulse
+    runtime: docker
+    plan: free
+    healthCheckPath: /v3/api-docs
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: SERVER_PORT
+        value: "8080"
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: JAVA_OPTS
+        value: "-Xms128m -Xmx300m -XX:+UseSerialGC -XX:TieredStopAtLevel=1"
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false

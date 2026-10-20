@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediPulse - Hospital Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-light: #eef2ff;
+      --secondary: #06b6d4;
+      --accent: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #334155;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #1e1b4b, #0f172a 60%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(30, 41, 59, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #a5b4fc, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      -webkit-text-fill-color: initial;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.6rem 1.1rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--text);
+      background: var(--surface-light);
+    }
+
+    .nav-btn.active {
+      color: #fff;
+      background: var(--primary);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 0.6rem 1.2rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #6366f1);
+      color: white;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--primary-hover), #4f46e5);
+      transform: translateY(-1px);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+    }
+
+    .btn-success:hover {
+      background: linear-gradient(135deg, #059669, #047857);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-light);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.3);
+    }
+
+    .health-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      color: #34d399;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .health-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1300px;
+      width: 100%;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      flex: 1;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Stat Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .stat-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .stat-blue { background: rgba(79, 70, 229, 0.15); color: #818cf8; }
+    .stat-cyan { background: rgba(6, 182, 212, 0.15); color: #38bdf8; }
+    .stat-emerald { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+    .stat-amber { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+
+    .stat-info h3 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-info p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* Banner */
+    .banner {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.2), rgba(6, 182, 212, 0.2));
+      border: 1px solid rgba(79, 70, 229, 0.4);
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .banner-text h2 {
+      font-size: 1.35rem;
+      margin-bottom: 0.4rem;
+      color: #fff;
+    }
+
+    .banner-text p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    /* Table and Card Panels */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .panel-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-input {
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      outline: none;
+      min-width: 260px;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Tables */
+    .table-container {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      background: rgba(15, 23, 42, 0.5);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 1rem;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+      font-size: 0.92rem;
+      vertical-align: middle;
+    }
+
+    tr:hover td {
+      background: rgba(51, 65, 85, 0.25);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.3rem 0.65rem;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .badge-scheduled { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); }
+    .badge-completed { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge-cancelled { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+    .badge-noshow { background: rgba(156, 163, 175, 0.15); color: #9ca3af; border: 1px solid rgba(156, 163, 175, 0.3); }
+
+    /* Doctor Cards */
+    .doctors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .doctor-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .doctor-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    .doctor-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .doctor-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: white;
+      font-weight: 700;
+    }
+
+    .doctor-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .doctor-spec {
+      color: var(--secondary);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .doctor-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .doctor-meta span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 1rem;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 520px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      animation: modalSlide 0.25s ease;
+    }
+
+    @keyframes modalSlide {
+      from { transform: translateY(20px) scale(0.96); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .modal-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .form-control {
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    .modal-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 999;
+    }
+
+    .toast {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      min-width: 280px;
+      animation: toastIn 0.3s ease;
+    }
+
+    @keyframes toastIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .toast-success { border-left: 4px solid var(--accent); }
+    .toast-error { border-left: 4px solid var(--danger); }
+
+    /* N+1 Benchmark Visualizer */
+    .benchmark-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .benchmark-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    .benchmark-card {
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .benchmark-card.optimized {
+      border-color: rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.05);
+    }
+
+    .benchmark-card.unoptimized {
+      border-color: rgba(239, 68, 68, 0.4);
+      background: rgba(239, 68, 68, 0.05);
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.92rem;
+    }
+
+    .metric-row:last-child {
+      border-bottom: none;
+    }
+
+    .metric-val {
+      font-weight: 700;
+    }
+
+    .val-good { color: #34d399; }
+    .val-bad { color: #f87171; }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="#" class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-hospital"></i></div>
+      MediPulse
+    </a>
+    
+    <div class="nav-links">
+      <button class="nav-btn active" onclick="switchView('dashboard')"><i class="fa-solid fa-chart-pie"></i> Dashboard</button>
+      <button class="nav-btn" onclick="switchView('patients')"><i class="fa-solid fa-user-injured"></i> Patients</button>
+      <button class="nav-btn" onclick="switchView('doctors')"><i class="fa-solid fa-user-doctor"></i> Doctors</button>
+      <button class="nav-btn" onclick="switchView('appointments')"><i class="fa-solid fa-calendar-check"></i> Appointments</button>
+      <button class="nav-btn" onclick="switchView('demo')"><i class="fa-solid fa-bolt"></i> System Performance</button>
+    </div>
+
+    <div class="nav-actions">
+      <div style="color: var(--text-muted); font-size: 0.88rem; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+        <i class="fa-solid fa-phone" style="color: var(--secondary);"></i> 24/7 Helpline: 108
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container">
+
+    <!-- View: Dashboard -->
+    <section id="view-dashboard" class="view active">
+      <div class="banner">
+        <div class="banner-text">
+          <h2>🏥 MediPulse Hospital & Healthcare System</h2>
+          <p>Comprehensive patient care, doctor scheduling, and hospital administration platform.</p>
+        </div>
+        <div>
+          <button class="btn btn-primary" onclick="seedSampleData()"><i class="fa-solid fa-database"></i> Load Sample Records</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon stat-blue"><i class="fa-solid fa-user-injured"></i></div>
+          <div class="stat-info">
+            <h3 id="statPatients">0</h3>
+            <p>Total Patients</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-cyan"><i class="fa-solid fa-user-doctor"></i></div>
+          <div class="stat-info">
+            <h3 id="statDoctors">0</h3>
+            <p>Active Doctors</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-emerald"><i class="fa-solid fa-calendar-check"></i></div>
+          <div class="stat-info">
+            <h3 id="statAppointments">0</h3>
+            <p>Total Appointments</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-amber"><i class="fa-solid fa-circle-check"></i></div>
+          <div class="stat-info">
+            <h3>24 / 7 Active</h3>
+            <p>System Status</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title"><i class="fa-solid fa-clock-rotate-left"></i> Recent Appointments</div>
+          <button class="btn btn-primary" onclick="openModal('appointmentModal')"><i class="fa-solid fa-plus"></i> Book Appointment</button>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Date & Time</th>
+                <th>Reason</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recentAppointmentsTable">
+              <tr><td colspan="6" style="text-align: center; color: var(--text-muted);">No appointments found. Click "Load Sample Records" above!</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- View: Patients -->
+    <section id="view-patients" class="view">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title"><i class="fa-solid fa-user-injured"></i> Patients Directory</div>
+          <div style="display: flex; gap: 10px;">
+            <input type="text" id="patientSearchInput" class="search-input" placeholder="Search patients by name..." oninput="handlePatientSearch()">
+            <button class="btn btn-primary" onclick="openModal('patientModal')"><i class="fa-solid fa-plus"></i> Add Patient</button>
+          </div>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Gender</th>
+                <th>Birth Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="patientsTable">
+              <tr><td colspan="7" style="text-align: center; color: var(--text-muted);">Loading patients...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- View: Doctors -->
+    <section id="view-doctors" class="view">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title"><i class="fa-solid fa-user-doctor"></i> Medical Specialists</div>
+          <button class="btn btn-primary" onclick="openModal('doctorModal')"><i class="fa-solid fa-plus"></i> Add Doctor</button>
+        </div>
+        <div class="doctors-grid" id="doctorsGrid">
+          <div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 2rem;">Loading doctors...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View: Appointments -->
+    <section id="view-appointments" class="view">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title"><i class="fa-solid fa-calendar-check"></i> Appointments Management</div>
+          <button class="btn btn-primary" onclick="openModal('appointmentModal')"><i class="fa-solid fa-plus"></i> Schedule Appointment</button>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="appointmentsTable">
+              <tr><td colspan="8" style="text-align: center; color: var(--text-muted);">Loading appointments...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- View: Performance -->
+    <section id="view-demo" class="view">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title"><i class="fa-solid fa-bolt" style="color: #fbbf24;"></i> Database & Query Performance Analytics</div>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">Live benchmark comparing standard queries vs optimized JOIN FETCH.</p>
+          </div>
+          <button class="btn btn-primary" onclick="runPerformanceTest()"><i class="fa-solid fa-play"></i> Run Performance Benchmark</button>
+        </div>
+
+        <div class="benchmark-grid">
+          <div class="benchmark-card unoptimized">
+            <h3 style="color: #f87171; margin-bottom: 1rem;"><i class="fa-solid fa-triangle-exclamation"></i> Naive Lazy Loading (N+1)</h3>
+            <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1rem;">
+              Loads appointments first (1 query), then performs 2 extra queries for each appointment to load Patient and Doctor separately (1 + 2N queries).
+            </p>
+            <div class="metric-row">
+              <span>SQL Queries Executed:</span>
+              <span class="metric-val val-bad" id="naiveQueries">-</span>
+            </div>
+            <div class="metric-row">
+              <span>Execution Time:</span>
+              <span class="metric-val val-bad" id="naiveTime">-</span>
+            </div>
+            <div class="metric-row">
+              <span>Status:</span>
+              <span class="metric-val" id="naiveStatus">Ready to test</span>
+            </div>
+          </div>
+
+          <div class="benchmark-card optimized">
+            <h3 style="color: #34d399; margin-bottom: 1rem;"><i class="fa-solid fa-check-circle"></i> Optimized JOIN FETCH</h3>
+            <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1rem;">
+              Fetches appointments, doctor, and patient entities in a <strong>single SQL query</strong> using JPQL <code>JOIN FETCH</code>.
+            </p>
+            <div class="metric-row">
+              <span>SQL Queries Executed:</span>
+              <span class="metric-val val-good" id="optQueries">-</span>
+            </div>
+            <div class="metric-row">
+              <span>Execution Time:</span>
+              <span class="metric-val val-good" id="optTime">-</span>
+            </div>
+            <div class="metric-row">
+              <span>Efficiency Gain:</span>
+              <span class="metric-val val-good" id="optEfficiency">-</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Modal: Add Patient -->
+  <div class="modal-overlay" id="patientModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-user-plus"></i> Add New Patient</h3>
+        <button class="modal-close" onclick="closeModal('patientModal')">&times;</button>
+      </div>
+      <form onsubmit="handleCreatePatient(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="pName" class="form-control" placeholder="John Doe" required minlength="2">
+          </div>
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" id="pEmail" class="form-control" placeholder="john.doe@example.com" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" id="pPhone" class="form-control" placeholder="+1-555-123-4567" required>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group">
+              <label>Date of Birth *</label>
+              <input type="date" id="pDob" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label>Gender *</label>
+              <select id="pGender" class="form-control" required>
+                <option value="MALE">Male</option>
+                <option value="FEMALE">Female</option>
+                <option value="OTHER">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Address</label>
+            <input type="text" id="pAddress" class="form-control" placeholder="123 Main Street, City">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('patientModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Patient</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Doctor -->
+  <div class="modal-overlay" id="doctorModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-user-doctor"></i> Add New Doctor</h3>
+        <button class="modal-close" onclick="closeModal('doctorModal')">&times;</button>
+      </div>
+      <form onsubmit="handleCreateDoctor(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Doctor Full Name *</label>
+            <input type="text" id="dName" class="form-control" placeholder="Dr. Sarah Connor" required minlength="2">
+          </div>
+          <div class="form-group">
+            <label>Professional Email *</label>
+            <input type="email" id="dEmail" class="form-control" placeholder="sarah.connor@hospital.com" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" id="dPhone" class="form-control" placeholder="+1-555-987-6543" required>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group">
+              <label>Specialization *</label>
+              <input type="text" id="dSpec" class="form-control" placeholder="Cardiology" required>
+            </div>
+            <div class="form-group">
+              <label>Experience (Years) *</label>
+              <input type="number" id="dExp" class="form-control" placeholder="10" min="0" required>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('doctorModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Doctor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Book Appointment -->
+  <div class="modal-overlay" id="appointmentModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-calendar-plus"></i> Schedule Appointment</h3>
+        <button class="modal-close" onclick="closeModal('appointmentModal')">&times;</button>
+      </div>
+      <form onsubmit="handleCreateAppointment(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Select Patient *</label>
+            <select id="aptPatient" class="form-control" required>
+              <option value="">Select a patient...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Select Doctor *</label>
+            <select id="aptDoctor" class="form-control" required>
+              <option value="">Select a doctor...</option>
+            </select>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group">
+              <label>Date *</label>
+              <input type="date" id="aptDate" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label>Time *</label>
+              <input type="time" id="aptTime" class="form-control" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Reason for Visit *</label>
+            <input type="text" id="aptReason" class="form-control" placeholder="Routine annual health checkup" required>
+          </div>
+          <div class="form-group">
+            <label>Notes (Optional)</label>
+            <input type="text" id="aptNotes" class="form-control" placeholder="Morning appointment preferred">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('appointmentModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Confirm Appointment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    // State
+    let patients = [];
+    let doctors = [];
+    let appointments = [];
+
+    // Switch Navigation View
+    function switchView(viewName) {
+      document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+
+      const targetView = document.getElementById('view-' + viewName);
+      if (targetView) targetView.classList.add('active');
+
+      const targetBtn = Array.from(document.querySelectorAll('.nav-btn')).find(b => b.textContent.toLowerCase().includes(viewName));
+      if (targetBtn) targetBtn.classList.add('active');
+
+      if (viewName === 'patients') loadPatients();
+      if (viewName === 'doctors') loadDoctors();
+      if (viewName === 'appointments') loadAppointments();
+      if (viewName === 'dashboard') loadDashboard();
+    }
+
+    // Modal Helpers
+    function openModal(id) {
+      document.getElementById(id).classList.add('active');
+      if (id === 'appointmentModal') {
+        populateAppointmentDropdowns();
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        document.getElementById('aptDate').value = tomorrow.toISOString().split('T')[0];
+        document.getElementById('aptTime').value = '10:00';
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    // Toast Notification
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+      toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation'}" style="color: ${type === 'success' ? '#34d399' : '#f87171'}"></i> <span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    // API Calls
+    async function loadDashboard() {
+      await Promise.all([loadPatients(), loadDoctors(), loadAppointments()]);
+      document.getElementById('statPatients').textContent = patients.length;
+      document.getElementById('statDoctors').textContent = doctors.length;
+      document.getElementById('statAppointments').textContent = appointments.length;
+
+      const recentTbody = document.getElementById('recentAppointmentsTable');
+      if (appointments.length === 0) {
+        recentTbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">No appointments found. Click "Load Sample Records" above!</td></tr>`;
+      } else {
+        recentTbody.innerHTML = appointments.slice(0, 5).map(a => `
+          <tr>
+            <td>#${a.id}</td>
+            <td><strong>${a.patientName || 'Patient #' + a.patientId}</strong></td>
+            <td>Dr. ${a.doctorName || a.doctorId}</td>
+            <td>${a.appointmentDate} at ${a.appointmentTime}</td>
+            <td>${a.reason}</td>
+            <td><span class="badge badge-${(a.status || 'SCHEDULED').toLowerCase()}">${a.status}</span></td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    async function loadPatients() {
+      try {
+        const res = await fetch('/api/patients?size=50');
+        const data = await res.json();
+        patients = data.data?.content || data.data || [];
+        renderPatients(patients);
+      } catch (e) {
+        console.error('Error loading patients', e);
+      }
+    }
+
+    function renderPatients(list) {
+      const tbody = document.getElementById('patientsTable');
+      if (!list || list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-muted);">No patients found.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map(p => `
+        <tr>
+          <td>#${p.id}</td>
+          <td><strong>${p.name}</strong></td>
+          <td>${p.email}</td>
+          <td>${p.phone}</td>
+          <td>${p.gender}</td>
+          <td>${p.dateOfBirth}</td>
+          <td>
+            <button class="btn btn-danger" style="padding: 0.35rem 0.7rem; font-size: 0.8rem;" onclick="deletePatient(${p.id})">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function handlePatientSearch() {
+      const q = document.getElementById('patientSearchInput').value.trim();
+      if (!q) {
+        renderPatients(patients);
+        return;
+      }
+      try {
+        const res = await fetch(`/api/patients/search?name=${encodeURIComponent(q)}`);
+        const json = await res.json();
+        renderPatients(json.data || []);
+      } catch (err) {
+        renderPatients(patients.filter(p => p.name.toLowerCase().includes(q.toLowerCase())));
+      }
+    }
+
+    async function loadDoctors() {
+      try {
+        const res = await fetch('/api/doctors?size=50');
+        const data = await res.json();
+        doctors = data.data?.content || data.data || [];
+        renderDoctors(doctors);
+      } catch (e) {
+        console.error('Error loading doctors', e);
+      }
+    }
+
+    function renderDoctors(list) {
+      const grid = document.getElementById('doctorsGrid');
+      if (!list || list.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 2rem;">No doctors registered yet.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(d => `
+        <div class="doctor-card">
+          <div class="doctor-header">
+            <div class="doctor-avatar">${d.name.replace('Dr. ', '').charAt(0)}</div>
+            <div>
+              <div class="doctor-name">${d.name}</div>
+              <div class="doctor-spec">${d.specialization}</div>
+            </div>
+          </div>
+          <div class="doctor-meta">
+            <span><i class="fa-solid fa-envelope"></i> ${d.email}</span>
+            <span><i class="fa-solid fa-phone"></i> ${d.phone}</span>
+            <span><i class="fa-solid fa-award"></i> ${d.experienceYears} Years Experience</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function loadAppointments() {
+      try {
+        const res = await fetch('/api/appointments?size=50');
+        const data = await res.json();
+        appointments = data.data?.content || data.data || [];
+        renderAppointments(appointments);
+      } catch (e) {
+        console.error('Error loading appointments', e);
+      }
+    }
+
+    function renderAppointments(list) {
+      const tbody = document.getElementById('appointmentsTable');
+      if (!list || list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--text-muted);">No appointments booked yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map(a => `
+        <tr>
+          <td>#${a.id}</td>
+          <td><strong>${a.patientName || 'Patient #' + a.patientId}</strong></td>
+          <td>Dr. ${a.doctorName || a.doctorId}</td>
+          <td>${a.appointmentDate}</td>
+          <td>${a.appointmentTime}</td>
+          <td>${a.reason}</td>
+          <td><span class="badge badge-${(a.status || 'SCHEDULED').toLowerCase()}">${a.status}</span></td>
+          <td>
+            <button class="btn btn-danger" style="padding: 0.35rem 0.7rem; font-size: 0.8rem;" onclick="deleteAppointment(${a.id})">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function populateAppointmentDropdowns() {
+      const pSelect = document.getElementById('aptPatient');
+      const dSelect = document.getElementById('aptDoctor');
+
+      pSelect.innerHTML = '<option value="">Select Patient...</option>' + 
+        patients.map(p => `<option value="${p.id}">${p.name} (#${p.id})</option>`).join('');
+
+      dSelect.innerHTML = '<option value="">Select Doctor...</option>' + 
+        doctors.map(d => `<option value="${d.id}">${d.name} (${d.specialization})</option>`).join('');
+    }
+
+    // Form Submissions
+    async function handleCreatePatient(e) {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById('pName').value,
+        email: document.getElementById('pEmail').value,
+        phone: document.getElementById('pPhone').value,
+        dateOfBirth: document.getElementById('pDob').value,
+        gender: document.getElementById('pGender').value,
+        address: document.getElementById('pAddress').value
+      };
+
+      try {
+        const res = await fetch('/api/patients', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok) {
+          showToast('Patient created successfully!');
+          closeModal('patientModal');
+          loadPatients();
+          loadDashboard();
+        } else {
+          showToast(data.message || 'Failed to create patient', 'error');
+        }
+      } catch (err) {
+        showToast('Error connecting to backend', 'error');
+      }
+    }
+
+    async function handleCreateDoctor(e) {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById('dName').value,
+        email: document.getElementById('dEmail').value,
+        phone: document.getElementById('dPhone').value,
+        specialization: document.getElementById('dSpec').value,
+        experienceYears: parseInt(document.getElementById('dExp').value)
+      };
+
+      try {
+        const res = await fetch('/api/doctors', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok) {
+          showToast('Doctor registered successfully!');
+          closeModal('doctorModal');
+          loadDoctors();
+          loadDashboard();
+        } else {
+          showToast(data.message || 'Failed to create doctor', 'error');
+        }
+      } catch (err) {
+        showToast('Error connecting to backend', 'error');
+      }
+    }
+
+    async function handleCreateAppointment(e) {
+      e.preventDefault();
+      let timeVal = document.getElementById('aptTime').value;
+      if (timeVal.length === 5) timeVal += ':00';
+
+      const payload = {
+        patientId: parseInt(document.getElementById('aptPatient').value),
+        doctorId: parseInt(document.getElementById('aptDoctor').value),
+        appointmentDate: document.getElementById('aptDate').value,
+        appointmentTime: timeVal,
+        reason: document.getElementById('aptReason').value,
+        notes: document.getElementById('aptNotes').value,
+        status: 'SCHEDULED'
+      };
+
+      try {
+        const res = await fetch('/api/appointments', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok) {
+          showToast('Appointment booked successfully!');
+          closeModal('appointmentModal');
+          loadAppointments();
+          loadDashboard();
+        } else {
+          showToast(data.message || 'Failed to schedule appointment', 'error');
+        }
+      } catch (err) {
+        showToast('Error connecting to backend', 'error');
+      }
+    }
+
+    async function deletePatient(id) {
+      if (!confirm('Are you sure you want to delete patient #' + id + '?')) return;
+      try {
+        const res = await fetch('/api/patients/' + id, { method: 'DELETE' });
+        if (res.ok) {
+          showToast('Patient deleted');
+          loadPatients();
+          loadDashboard();
+        }
+      } catch (err) {
+        showToast('Failed to delete', 'error');
+      }
+    }
+
+    async function deleteAppointment(id) {
+      if (!confirm('Are you sure you want to cancel and delete appointment #' + id + '?')) return;
+      try {
+        const res = await fetch('/api/appointments/' + id, { method: 'DELETE' });
+        if (res.ok) {
+          showToast('Appointment removed');
+          loadAppointments();
+          loadDashboard();
+        }
+      } catch (err) {
+        showToast('Failed to delete', 'error');
+      }
+    }
+
+    // 1-Click Sample Demo Data Seeder
+    async function seedSampleData() {
+      showToast('Generating sample hospital records...', 'success');
+      try {
+        // 1. Add Doctors
+        const sampleDoctors = [
+          { name: "Dr. Ananya Sharma", email: "ananya.sharma@hospital.com", phone: "+91-9876543210", specialization: "Cardiology", experienceYears: 14 },
+          { name: "Dr. Rajesh Kulkarni", email: "rajesh.k@hospital.com", phone: "+91-9822334455", specialization: "Neurology", experienceYears: 18 },
+          { name: "Dr. Priya Patel", email: "priya.patel@hospital.com", phone: "+91-9988776655", specialization: "Pediatrics", experienceYears: 8 }
+        ];
+
+        for (const doc of sampleDoctors) {
+          await fetch('/api/doctors', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(doc)
+          });
+        }
+
+        // 2. Add Patients
+        const samplePatients = [
+          { name: "Rohan Deshmukh", email: "rohan.d@example.com", phone: "+91-9123456780", dateOfBirth: "1994-08-14", gender: "MALE", address: "Shivaji Nagar, Pune" },
+          { name: "Sneha Patil", email: "sneha.p@example.com", phone: "+91-9871234567", dateOfBirth: "1998-03-22", gender: "FEMALE", address: "Kothrud, Pune" },
+          { name: "Vikram Jadhav", email: "vikram.j@example.com", phone: "+91-9911223344", dateOfBirth: "1985-11-05", gender: "MALE", address: "Viman Nagar, Pune" }
+        ];
+
+        for (const p of samplePatients) {
+          await fetch('/api/patients', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(p)
+          });
+        }
+
+        // Reload data to get generated IDs
+        await loadDoctors();
+        await loadPatients();
+
+        if (doctors.length > 0 && patients.length > 0) {
+          // 3. Add Appointments
+          const sampleAppointments = [
+            {
+              patientId: patients[0].id,
+              doctorId: doctors[0].id,
+              appointmentDate: "2026-10-15",
+              appointmentTime: "10:30:00",
+              reason: "Cardiology Annual Checkup",
+              status: "SCHEDULED"
+            },
+            {
+              patientId: patients[1].id,
+              doctorId: doctors[1].id,
+              appointmentDate: "2026-10-16",
+              appointmentTime: "11:45:00",
+              reason: "Migraine & Neurological Consultation",
+              status: "SCHEDULED"
+            },
+            {
+              patientId: patients[2].id,
+              doctorId: doctors[2].id,
+              appointmentDate: "2026-10-18",
+              appointmentTime: "14:00:00",
+              reason: "General Health Screening",
+              status: "SCHEDULED"
+            }
+          ];
+
+          for (const apt of sampleAppointments) {
+            await fetch('/api/appointments', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(apt)
+            });
+          }
+        }
+
+        await loadDashboard();
+        showToast('Sample Records Loaded Successfully! 🎉', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Failed to load sample records', 'error');
+      }
+    }
+
+    // Run N+1 Benchmark
+    async function runPerformanceTest() {
+      document.getElementById('naiveStatus').textContent = 'Testing...';
+      document.getElementById('naiveQueries').textContent = 'Running...';
+      document.getElementById('naiveTime').textContent = 'Running...';
+      document.getElementById('optQueries').textContent = 'Running...';
+      document.getElementById('optTime').textContent = 'Running...';
+      document.getElementById('optEfficiency').textContent = 'Computing...';
+
+      try {
+        const [naiveRes, optRes] = await Promise.all([
+          fetch('/api/demo/appointments/n-plus-one').then(r => r.json()),
+          fetch('/api/demo/appointments/optimized').then(r => r.json())
+        ]);
+
+        const naive = naiveRes.data;
+        const opt = optRes.data;
+
+        document.getElementById('naiveQueries').textContent = `${naive.queryCount} queries (1 + 2N)`;
+        document.getElementById('naiveTime').textContent = `${naive.executionTimeMs} ms`;
+        document.getElementById('naiveStatus').textContent = 'Heavy N+1 Queries';
+
+        document.getElementById('optQueries').textContent = `${opt.queryCount} query (Single JOIN FETCH)`;
+        document.getElementById('optTime').textContent = `${opt.executionTimeMs} ms`;
+
+        const saved = Math.max(0, naive.queryCount - opt.queryCount);
+        document.getElementById('optEfficiency').textContent = `${saved} fewer SQL queries executed! 🚀`;
+
+        showToast('Performance Benchmark Completed!', 'success');
+      } catch (err) {
+        showToast('Please load sample records first to run benchmark', 'error');
+      }
+    }
+
+    // Initial Load
+    window.addEventListener('DOMContentLoaded', () => {
+      loadDashboard();
+    });
+  </script>
+</body>
+</html>
