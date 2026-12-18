@@ -587,54 +587,9 @@
     .toast-success { border-left: 4px solid var(--accent); }
     .toast-error { border-left: 4px solid var(--danger); }
 
-    /* N+1 Benchmark Visualizer */
-    .benchmark-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      margin-top: 1.5rem;
-    }
-
     @media (max-width: 768px) {
-      .benchmark-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
     }
-
-    .benchmark-card {
-      background: var(--surface-light);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-    }
-
-    .benchmark-card.optimized {
-      border-color: rgba(16, 185, 129, 0.4);
-      background: rgba(16, 185, 129, 0.05);
-    }
-
-    .benchmark-card.unoptimized {
-      border-color: rgba(239, 68, 68, 0.4);
-      background: rgba(239, 68, 68, 0.05);
-    }
-
-    .metric-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 0.6rem 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.92rem;
-    }
-
-    .metric-row:last-child {
-      border-bottom: none;
-    }
-
-    .metric-val {
-      font-weight: 700;
-    }
-
-    .val-good { color: #34d399; }
-    .val-bad { color: #f87171; }
   </style>
 </head>
 <body>
@@ -651,7 +606,7 @@
       <button class="nav-btn" onclick="switchView('patients')"><i class="fa-solid fa-user-injured"></i> Patients</button>
       <button class="nav-btn" onclick="switchView('doctors')"><i class="fa-solid fa-user-doctor"></i> Doctors</button>
       <button class="nav-btn" onclick="switchView('appointments')"><i class="fa-solid fa-calendar-check"></i> Appointments</button>
-      <button class="nav-btn" onclick="switchView('demo')"><i class="fa-solid fa-bolt"></i> System Performance</button>
+      <a href="/api/export/all-data" download class="nav-btn" style="text-decoration: none;"><i class="fa-solid fa-file-excel"></i> All Data</a>
     </div>
 
     <div class="nav-actions">
@@ -801,59 +756,6 @@
               <tr><td colspan="8" style="text-align: center; color: var(--text-muted);">Loading appointments...</td></tr>
             </tbody>
           </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- View: Performance -->
-    <section id="view-demo" class="view">
-      <div class="panel">
-        <div class="panel-header">
-          <div>
-            <div class="panel-title"><i class="fa-solid fa-bolt" style="color: #fbbf24;"></i> Database & Query Performance Analytics</div>
-            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">Live benchmark comparing standard queries vs optimized JOIN FETCH.</p>
-          </div>
-          <button class="btn btn-primary" onclick="runPerformanceTest()"><i class="fa-solid fa-play"></i> Run Performance Benchmark</button>
-        </div>
-
-        <div class="benchmark-grid">
-          <div class="benchmark-card unoptimized">
-            <h3 style="color: #f87171; margin-bottom: 1rem;"><i class="fa-solid fa-triangle-exclamation"></i> Naive Lazy Loading (N+1)</h3>
-            <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1rem;">
-              Loads appointments first (1 query), then performs 2 extra queries for each appointment to load Patient and Doctor separately (1 + 2N queries).
-            </p>
-            <div class="metric-row">
-              <span>SQL Queries Executed:</span>
-              <span class="metric-val val-bad" id="naiveQueries">-</span>
-            </div>
-            <div class="metric-row">
-              <span>Execution Time:</span>
-              <span class="metric-val val-bad" id="naiveTime">-</span>
-            </div>
-            <div class="metric-row">
-              <span>Status:</span>
-              <span class="metric-val" id="naiveStatus">Ready to test</span>
-            </div>
-          </div>
-
-          <div class="benchmark-card optimized">
-            <h3 style="color: #34d399; margin-bottom: 1rem;"><i class="fa-solid fa-check-circle"></i> Optimized JOIN FETCH</h3>
-            <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1rem;">
-              Fetches appointments, doctor, and patient entities in a <strong>single SQL query</strong> using JPQL <code>JOIN FETCH</code>.
-            </p>
-            <div class="metric-row">
-              <span>SQL Queries Executed:</span>
-              <span class="metric-val val-good" id="optQueries">-</span>
-            </div>
-            <div class="metric-row">
-              <span>Execution Time:</span>
-              <span class="metric-val val-good" id="optTime">-</span>
-            </div>
-            <div class="metric-row">
-              <span>Efficiency Gain:</span>
-              <span class="metric-val val-good" id="optEfficiency">-</span>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -1411,40 +1313,6 @@
       } catch (err) {
         console.error(err);
         showToast('Failed to load sample records', 'error');
-      }
-    }
-
-    // Run N+1 Benchmark
-    async function runPerformanceTest() {
-      document.getElementById('naiveStatus').textContent = 'Testing...';
-      document.getElementById('naiveQueries').textContent = 'Running...';
-      document.getElementById('naiveTime').textContent = 'Running...';
-      document.getElementById('optQueries').textContent = 'Running...';
-      document.getElementById('optTime').textContent = 'Running...';
-      document.getElementById('optEfficiency').textContent = 'Computing...';
-
-      try {
-        const [naiveRes, optRes] = await Promise.all([
-          fetch('/api/demo/appointments/n-plus-one').then(r => r.json()),
-          fetch('/api/demo/appointments/optimized').then(r => r.json())
-        ]);
-
-        const naive = naiveRes.data;
-        const opt = optRes.data;
-
-        document.getElementById('naiveQueries').textContent = `${naive.queryCount} queries (1 + 2N)`;
-        document.getElementById('naiveTime').textContent = `${naive.executionTimeMs} ms`;
-        document.getElementById('naiveStatus').textContent = 'Heavy N+1 Queries';
-
-        document.getElementById('optQueries').textContent = `${opt.queryCount} query (Single JOIN FETCH)`;
-        document.getElementById('optTime').textContent = `${opt.executionTimeMs} ms`;
-
-        const saved = Math.max(0, naive.queryCount - opt.queryCount);
-        document.getElementById('optEfficiency').textContent = `${saved} fewer SQL queries executed! 🚀`;
-
-        showToast('Performance Benchmark Completed!', 'success');
-      } catch (err) {
-        showToast('Please load sample records first to run benchmark', 'error');
       }
     }
 
