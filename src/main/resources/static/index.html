@@ -6,7 +6,7 @@
 <title>MediPulse - Hospital Management</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
 :root{--navy:#101C2C;--teal:#16A6A1;--teal-d:#118F8B;--coral:#FF8A65;--bg:#F5F7FA;--card:#fff;--bd:#E3E8EF;--tx:#202B3C;--mu:#758195;--hv:#F0F3F7;--ok:#2E9E6B;--sh:0 1px 2px rgba(16,28,44,.06)}
@@ -135,20 +135,84 @@ tbody tr:hover{background:var(--hv)}
 .rt td:before{content:attr(data-l);color:var(--mu);font-weight:600;text-align:left}
 .r2{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+body{background:radial-gradient(900px 380px at 15% -5%,#E3F2F8,transparent 70%),var(--bg)}
+[data-theme=dark] body{background:var(--bg)}
+.side{background:linear-gradient(180deg,#0A2342,#0B3A5E 60%,#0A2A47);border-radius:0 20px 20px 0;overflow:hidden}
+.brand{flex-direction:column;align-items:flex-start;gap:2px;padding:6px 10px 22px}
+.bl{display:flex;align-items:center;gap:8px;font-size:1.55rem}
+.bl i{color:var(--teal);font-size:1.7rem}
+.bl em{font-style:normal;color:var(--coral)}
+.brand small{color:#9FB3C8;font-weight:400;font-size:.72rem}
+.side a{padding:12px;border-radius:14px}
+.side nav a.on{background:linear-gradient(90deg,#16A6A1,#FF8A65);box-shadow:none}
+.sideart{text-align:center;padding:14px 6px;color:#fff;font-weight:600;line-height:1.3}
+.sideart em{font-style:normal;color:#4FD1CC}
+.sup{display:flex;gap:12px;align-items:center;padding:12px 10px;color:#fff;position:relative;z-index:1;margin-bottom:46px}
+.sup small{display:block;color:#9FB3C8}
+.wave{position:absolute;left:0;bottom:0;width:100%;height:72px}
+.app.col .sideart,.app.col .brand small,.app.col .bl b,.app.col .wave,.app.col .sup div{display:none}
+.card{border-radius:16px;box-shadow:0 4px 18px rgba(16,28,44,.06)}
+[data-theme=dark] .card{box-shadow:none}
+.search input{border-radius:99px}
+#themeBtn{width:66px;border-radius:99px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;background:var(--hv)}
+#themeBtn .knob{width:18px;height:18px;border-radius:50%;background:var(--teal)}
+#dot{width:18px;height:18px;border-radius:50%;place-items:center;color:#fff;font-size:.7rem;font-weight:700;top:1px;right:1px}
+.hero{display:flex;align-items:center;gap:16px;padding:26px 30px;border-radius:18px;margin-bottom:16px;background:linear-gradient(100deg,#DDF2FA,#CDEEF0 55%,#BCE2F0);overflow:hidden}
+[data-theme=dark] .hero{background:linear-gradient(100deg,#12324A,#0F4458)}
+.hero p{margin:4px 0 14px}
+.dpill{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.65);padding:7px 14px;border-radius:99px;font-weight:600}
+[data-theme=dark] .dpill{background:rgba(255,255,255,.1)}
+.tag{font-family:'Caveat',cursive;font-size:2.2rem;line-height:1;text-align:center;color:#0F3B5F;margin-left:auto}
+[data-theme=dark] .tag{color:#9EE7E3}
+.hero svg{width:120px;height:110px;flex-shrink:0}
+.stat{border-radius:16px;border:0}
+.stat.st1{background:linear-gradient(135deg,#E1ECFF,#F3F8FF)}
+.stat.st2{background:linear-gradient(135deg,#D9F5EC,#F2FCF8)}
+.stat.st3{background:linear-gradient(135deg,#FFE7DB,#FFF5F0)}
+.stat.st4{background:linear-gradient(135deg,#ECE4FF,#F8F4FF)}
+[data-theme=dark] .stat{background:var(--card);border:1px solid var(--bd)}
+.stat .ic{width:54px;height:54px;border-radius:14px;color:#fff;font-size:1.4rem}
+.stat.st1 .ic{background:linear-gradient(135deg,#4C8DF7,#2563EB)}
+.stat.st2 .ic{background:linear-gradient(135deg,#16A6A1,#12B886)}
+.stat.st3 .ic{background:linear-gradient(135deg,#FF9A78,#FF6B3D)}
+.stat.st4 .ic{background:linear-gradient(135deg,#9B6BFF,#6D4AE0)}
+.g2{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-bottom:16px}
+.g3{display:grid;grid-template-columns:1.4fr 1.1fr .8fr;gap:16px}
+.ch h2 i{color:var(--teal);margin-right:8px}
+.up{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--bd)}
+.up:last-child{border-bottom:0}
+.un{flex:1;min-width:0}
+.un b,.ud b{display:block}
+.ud{padding-left:14px;border-left:1px solid var(--bd);min-width:112px}
+.dm{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:14px 16px}
+.dc{border:1px solid var(--bd);border-radius:14px;padding:14px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.dc .av{width:56px;height:56px;font-size:1.3rem;margin-bottom:6px}
+.dc b{font-size:.92rem}
+.vp{margin-top:8px;background:var(--navy);color:#fff;border-radius:99px;padding:7px 14px;font-weight:600;font-size:.8rem}
+[data-theme=dark] .vp{background:var(--teal)}
+.promo{border-radius:16px;padding:22px 18px;color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(160deg,#0B3A5E,#16A6A1)}
+.promo i{font-size:2.2rem}
+.promo b{font-size:1.5rem}
+.promo .btn{background:var(--coral);border-color:var(--coral);color:#fff;margin-top:10px;border-radius:99px}
+@media(max-width:1100px){.g2,.g3{grid-template-columns:1fr}}
+@media(max-width:700px){.hero{flex-direction:column;align-items:flex-start}.tag{margin-left:0;text-align:left}.hero svg{display:none}.dm{grid-template-columns:1fr}.ud{min-width:0;padding-left:8px}}
 </style>
 </head>
 <body>
 <div class="app" id="app">
 <aside class="side">
- <div class="brand"><i class="fa-solid fa-heart-pulse"></i><span>MediPulse</span></div>
+ <div class="brand"><div class="bl"><i class="fa-solid fa-heart-pulse"></i><b>Medi<em>Pulse</em></b></div><small>Hospital Management System</small></div>
  <nav>
   <a href="#dashboard" data-v="dashboard"><i class="fa-solid fa-table-columns"></i><span>Dashboard</span></a>
   <a href="#patients" data-v="patients"><i class="fa-solid fa-user-injured"></i><span>Patients</span></a>
   <a href="#doctors" data-v="doctors"><i class="fa-solid fa-user-doctor"></i><span>Doctors</span></a>
   <a href="#appointments" data-v="appointments"><i class="fa-solid fa-calendar-check"></i><span>Appointments</span></a>
-  <a href="/api/export/all-data" download><i class="fa-solid fa-file-excel"></i><span>All data</span></a>
+  <a href="/api/export/all-data" download><i class="fa-solid fa-database"></i><span>All Data</span></a>
  </nav>
- <div class="help"><i class="fa-solid fa-phone"></i><span>24/7 helpline: 108</span></div>
+ <div class="sideart"><svg width="64" height="64" viewBox="0 0 64 64"><path d="M32 4 52 12V30C52 44 43 54 32 60 21 54 12 44 12 30V12Z" fill="#16A6A1"/><path d="M32 20v20M22 30h20" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><br>Better Care.<br><em>Healthier</em> Tomorrow.</div>
+ <div class="sup"><i class="fa-solid fa-headset" style="font-size:1.6rem"></i><div><b>24/7 Support</b><small>Helpline 108</small></div></div>
+ <svg class="wave" viewBox="0 0 236 72" preserveAspectRatio="none"><path d="M0 34Q60 8 120 30T236 22V72H0Z" fill="#16A6A1"/><path d="M0 58Q70 34 140 56T236 46V72H0Z" fill="#FF8A65"/></svg>
 </aside>
 <div class="scrim" id="scrim"></div>
 <div class="main">
@@ -168,7 +232,7 @@ tbody tr:hover{background:var(--hv)}
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const S={P:[],D:[],A:[],tp:0,load:true,err:null,q:'',fs:'',fg:'',fd:'',mode:'list',cal:new Date(),sel:'',log:[]};
+const S={P:[],D:[],A:[],tp:0,load:true,err:null,q:'',fs:'',fg:'',fd:'',mode:'list',cal:new Date(),sel:'',wk:0,log:[]};
 const iso=(y,m,d)=>`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
 const T=()=>{const n=new Date();return iso(n.getFullYear(),n.getMonth(),n.getDate())};
 const addD=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d.getFullYear(),d.getMonth(),d.getDate())};
@@ -186,16 +250,25 @@ const skel=()=>'<div class="card" style="padding:6px 0">'+'<div class="sk"></div
 const empty=(i,t,b)=>`<div class="empty"><i class="fa-solid ${i}"></i>${t}${b?'<br><br>'+b:''}</div>`;
 const seedBtn='<button class="btn p" data-act="seed"><i class="fa-solid fa-database"></i>Load sample records</button>';
 function apRows(l,del){return `<div class="tw"><table class="rt"><thead><tr><th>Patient</th><th>Doctor</th><th>When</th><th>Reason</th><th>Status</th>${del?'<th></th>':''}</tr></thead><tbody>`+l.map(a=>`<tr><td data-l="Patient"><div class="who"><span class="av">${ini(pn(a))}</span>${esc(pn(a))}</div></td><td data-l="Doctor">${esc(dn(a))}</td><td data-l="When">${esc(a.appointmentDate)} ${esc(tm(a))}</td><td data-l="Reason">${esc(a.reason)}</td><td data-l="Status">${bdg(a.status)}</td>${del?`<td data-l=""><button class="btn sm dg" data-act="del-a" data-id="${a.id}" aria-label="Delete appointment"><i class="fa-solid fa-trash"></i></button></td>`:''}</tr>`).join('')+'</tbody></table></div>'}
-function vDash(){const t=T(),h=new Date().getHours(),up=S.A.filter(a=>a.status==='SCHEDULED'&&a.appointmentDate>=t).sort(cmp).slice(0,5),rec=[...S.A].sort((a,b)=>b.id-a.id).slice(0,5);
- const st=[['fa-user-injured',S.tp,'Total patients'],['fa-user-doctor',S.D.length,'Active doctors'],['fa-calendar-day',S.A.filter(a=>a.appointmentDate===t).length,"Today's appointments"],['fa-hourglass-half',S.A.filter(a=>a.status==='SCHEDULED').length,'Pending appointments']];
+const fD=s=>{const d=new Date(s+'T00:00:00');return isNaN(d)?esc(s):d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
+const fT=a=>{const p=tm(a).split(':').map(Number);return isNaN(p[0])?'':`${p[0]%12||12}:${String(p[1]||0).padStart(2,'0')} ${p[0]<12?'AM':'PM'}`};
+function wkDays(o){const n=new Date(),w=(n.getDay()+6)%7;return[...Array(7)].map((_,i)=>{const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()-w+o*7+i);return iso(d.getFullYear(),d.getMonth(),d.getDate())})}
+function chart(days,c){const mx=Math.max(4,Math.ceil(Math.max(...c)/4)*4),W=620,H=230,L=34,B=30,Tp=14,x=i=>L+i*(W-L-14)/6,y=v=>Tp+(H-Tp-B)*(1-v/mx),pts=c.map((v,i)=>x(i)+','+y(v)).join(' ');
+ let g='';for(let k=0;k<=4;k++){const v=mx/4*k;g+=`<line x1="${L}" x2="${W-14}" y1="${y(v)}" y2="${y(v)}" stroke="var(--bd)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" fill="var(--mu)" font-size="11">${v}</text>`}
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Appointments per day"><defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16A6A1" stop-opacity=".28"/><stop offset="1" stop-color="#16A6A1" stop-opacity="0"/></linearGradient></defs>${g}<polygon points="${L},${y(0)} ${pts} ${x(6)},${y(0)}" fill="url(#ar)"/><polyline points="${pts}" fill="none" stroke="#16A6A1" stroke-width="2.5" stroke-linejoin="round"/>${c.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="#fff" stroke="#16A6A1" stroke-width="2.5"><title>${days[i]}: ${v}</title></circle><text x="${x(i)}" y="${H-8}" text-anchor="middle" fill="var(--mu)" font-size="11">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]}</text>`).join('')}</svg>`}
+function vDash(){const t=T(),up=S.A.filter(a=>a.status==='SCHEDULED'&&a.appointmentDate>=t).sort(cmp).slice(0,4);
+ const st=[['st1','fa-users',S.tp,'Total patients'],['st2','fa-user-doctor',S.D.length,'Active doctors'],['st3','fa-calendar-day',S.A.filter(a=>a.appointmentDate===t).length,"Today's appointments"],['st4','fa-clock',S.A.filter(a=>a.status==='SCHEDULED').length,'Pending appointments']];
  const act=[...S.log].reverse().map(x=>({i:x.i,t:x.t,m:x.m}));const last=(l,i,f)=>{const x=[...l].sort((a,b)=>b.id-a.id)[0];if(x)act.push({i,t:f(x),m:'Latest record'})};
  last(S.A,'fa-calendar-plus',x=>`Appointment for ${pn(x)} with ${dn(x)}`);last(S.P,'fa-user-plus',x=>`Patient ${x.name} registered`);last(S.D,'fa-user-doctor',x=>`${x.name} joined as ${x.specialization}`);
- return `<div class="hd"><div><h1>${h<12?'Good morning':h<17?'Good afternoon':'Good evening'}</h1><div class="mu">${new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div></div><div class="tb"><button class="btn" data-act="add-p"><i class="fa-solid fa-user-plus"></i>Add patient</button><button class="btn p" data-act="add-a"><i class="fa-solid fa-plus"></i>Book appointment</button></div></div>
- <div class="stats">${st.map(s=>`<div class="card stat"><div class="ic"><i class="fa-solid ${s[0]}"></i></div><div><b>${s[1]}</b><span class="mu">${s[2]}</span></div></div>`).join('')}</div>
- <div class="grid"><div class="card"><div class="ch"><h2>Recent appointments</h2><a class="mu" href="#appointments">View all</a></div>${rec.length?apRows(rec):empty('fa-calendar','No appointments yet',seedBtn)}</div>
- <div class="card"><div class="ch"><h2>Upcoming</h2></div><div class="cb">${up.length?up.map(a=>`<div class="li"><div class="ic"><i class="fa-regular fa-clock"></i></div><div><b>${esc(pn(a))}</b><div class="mu">${esc(a.appointmentDate)} ${esc(tm(a))} · ${esc(dn(a))}</div></div></div>`).join(''):empty('fa-calendar-check','Nothing scheduled')}</div></div></div>
- <div class="grid"><div class="card"><div class="ch"><h2>Doctors</h2><a class="mu" href="#doctors">View all</a></div><div class="cb">${S.D.length?S.D.slice(0,4).map(d=>`<div class="li"><span class="av">${ini(d.name)}</span><div><b>${esc(d.name)}</b><div class="mu">${esc(d.specialization)} · ${esc(d.experienceYears)} yrs</div></div></div>`).join(''):empty('fa-user-doctor','No doctors registered')}</div></div>
- <div class="card"><div class="ch"><h2>Recent activity</h2></div><div class="cb">${act.length?act.slice(0,6).map(x=>`<div class="li"><div class="ic"><i class="fa-solid ${x.i}"></i></div><div>${esc(x.t)}<div class="mu">${esc(x.m)}</div></div></div>`).join(''):empty('fa-wave-square','No activity yet')}</div></div></div>`}
+ const days=wkDays(+S.wk),cnt=days.map(d=>S.A.filter(a=>a.appointmentDate===d).length),none=!S.P.length&&!S.D.length&&!S.A.length;
+ return `<section class="hero"><div><h1>Welcome back, Admin! 👋</h1><p>Here's what's happening at your hospital today.</p><span class="dpill"><i class="fa-regular fa-calendar"></i>${new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})}</span></div><div class="tag">Your Health…<br>Our Priority</div><svg viewBox="0 0 120 110" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16A6A1"/><stop offset="1" stop-color="#2563EB"/></linearGradient></defs><path d="M60 100C20 70 10 40 35 25 50 17 60 28 60 35 60 28 70 17 85 25 110 40 100 70 60 100Z" fill="url(#hg)"/><path d="M30 55H48L55 40 65 70 72 55H90" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></section>
+ ${none?`<div class="card empty" style="margin-bottom:16px">No records yet. Add your first patient or load sample records.<br><br>${seedBtn}</div>`:''}
+ <div class="stats">${st.map(s=>`<div class="card stat ${s[0]}"><div class="ic"><i class="fa-solid ${s[1]}"></i></div><div><b>${s[2]}</b><span class="mu">${s[3]}</span></div></div>`).join('')}</div>
+ <div class="g2"><div class="card"><div class="ch"><h2><i class="fa-solid fa-chart-column"></i>Appointment overview</h2><select class="in" data-f="wk" aria-label="Week"><option value="-1"${+S.wk===-1?' selected':''}>Last week</option><option value="0"${+S.wk===0?' selected':''}>This week</option><option value="1"${+S.wk===1?' selected':''}>Next week</option></select></div><div class="cb">${chart(days,cnt)}${cnt.some(Boolean)?'':'<div class="mu" style="text-align:center">No appointments in this week.</div>'}</div></div>
+ <div class="card"><div class="ch"><h2><i class="fa-regular fa-calendar-check"></i>Upcoming appointments</h2><a class="mu" href="#appointments">View all</a></div><div class="cb">${up.length?up.map(a=>`<div class="up"><span class="av">${ini(pn(a))}</span><div class="un"><b>${esc(pn(a))}</b><span class="mu">Patient</span></div><div class="ud"><b>${fD(a.appointmentDate)}</b><span class="mu">${esc(fT(a))}</span></div>${bdg(a.status)}</div>`).join(''):empty('fa-calendar-check','Nothing scheduled')}</div></div></div>
+ <div class="g3"><div class="card"><div class="ch"><h2><i class="fa-solid fa-stethoscope"></i>Our doctors</h2><a class="mu" href="#doctors">View all</a></div>${S.D.length?`<div class="dm">`+S.D.slice(0,3).map(d=>`<div class="dc"><span class="av">${ini(d.name)}</span><b>${esc(d.name)}</b><span class="mu">${esc(d.specialization)}</span><span class="mu">${esc(d.experienceYears)} years experience</span><a class="vp" href="#doctors">View profile <i class="fa-solid fa-arrow-right"></i></a></div>`).join('')+'</div>':empty('fa-user-doctor','No doctors registered')}</div>
+ <div class="card"><div class="ch"><h2><i class="fa-solid fa-bolt"></i>Recent activities</h2></div><div class="cb">${act.length?act.slice(0,4).map(x=>`<div class="li"><div class="ic"><i class="fa-solid ${x.i}"></i></div><div>${esc(x.t)}<div class="mu">${esc(x.m)}</div></div></div>`).join(''):empty('fa-wave-square','No activity yet')}</div></div>
+ <div class="promo"><i class="fa-solid fa-heart-circle-plus"></i><b>MediPulse</b><span>Advanced Hospital<br>Management System</span><button class="btn" data-act="add-a">Book appointment <i class="fa-solid fa-arrow-right"></i></button></div></div>`}
 function vPat(){const q=S.q.toLowerCase(),l=S.P.filter(p=>(!S.fg||p.gender===S.fg)&&(!q||[p.name,p.email,p.phone].join(' ').toLowerCase().includes(q)));
  return `<div class="hd"><div><h1>Patients</h1><div class="mu">${l.length} of ${S.tp} shown</div></div><div class="tb"><select class="in" data-f="fg"><option value="">All genders</option>${['MALE','FEMALE','OTHER'].map(g=>`<option value="${g}"${S.fg===g?' selected':''}>${g[0]+g.slice(1).toLowerCase()}</option>`).join('')}</select><button class="btn p" data-act="add-p"><i class="fa-solid fa-plus"></i>Add patient</button></div></div>
  <div class="card">${l.length?`<div class="tw"><table class="rt"><thead><tr><th>Patient</th><th>Phone</th><th>Gender</th><th>Birth date</th><th>Address</th><th></th></tr></thead><tbody>`+l.map(p=>`<tr><td data-l="Patient"><div class="who"><span class="av">${ini(p.name)}</span><div><b>${esc(p.name)}</b><div class="mu">${esc(p.email)}</div></div></div></td><td data-l="Phone">${esc(p.phone)}</td><td data-l="Gender">${esc((p.gender||'').toLowerCase())}</td><td data-l="Birth date">${esc(p.dateOfBirth)}</td><td data-l="Address">${esc(p.address||'-')}</td><td data-l=""><div class="tb"><button class="btn sm" data-act="prof-p" data-id="${p.id}" aria-label="View profile"><i class="fa-solid fa-id-card"></i></button><button class="btn sm" data-act="edit-p" data-id="${p.id}" aria-label="Edit"><i class="fa-solid fa-pen"></i></button><button class="btn sm dg" data-act="del-p" data-id="${p.id}" aria-label="Delete"><i class="fa-solid fa-trash"></i></button></div></td></tr>`).join('')+'</tbody></table></div>':empty('fa-user-injured',S.P.length?'No patients match your search':'No patients registered yet',S.P.length?'':seedBtn)}</div>`}
@@ -213,7 +286,7 @@ const V={dashboard:vDash,patients:vPat,doctors:vDoc,appointments:vApt};
 const cur=()=>(location.hash.slice(1)in V)?location.hash.slice(1):'dashboard';
 function paint(){const v=cur();document.querySelectorAll('.side nav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
  $('#view').innerHTML=S.load?skel():S.err?`<div class="card"><div class="err"><i class="fa-solid fa-triangle-exclamation"></i>Could not load data: ${esc(S.err)}<br><br><button class="btn p" data-act="retry">Try again</button></div></div>`:V[v]();
- const t=T(),n=S.A.filter(a=>a.appointmentDate===t&&a.status==='SCHEDULED').sort(cmp);$('#dot').style.display=n.length?'block':'none';
+ const t=T(),n=S.A.filter(a=>a.appointmentDate===t&&a.status==='SCHEDULED').sort(cmp);$('#dot').style.display=n.length?'grid':'none';$('#dot').textContent=n.length;
  $('#bellMenu').innerHTML=n.length?`<div class="mi"><b>${n.length} appointment${n.length>1?'s':''} today</b></div>`+n.slice(0,5).map(a=>`<a href="#appointments"><span class="mu">${esc(tm(a))}</span><span>${esc(pn(a))}<br><span class="mu">${esc(dn(a))}</span></span></a>`).join(''):'<div class="mi mu">No appointments scheduled today.</div>'}
 function modal(title,html,ok){const m=$('#mo');m.innerHTML=`<div class="mod" role="dialog" aria-label="${esc(title)}"><div class="ch"><h2>${esc(title)}</h2><button class="btn sm" data-act="close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>${ok?`<form>${html}<div class="fa"><button type="button" class="btn" data-act="close">Cancel</button><button class="btn p">Save</button></div></form>`:`<div class="pf">${html}</div>`}</div>`;m.classList.add('on');
  if(ok)m.querySelector('form').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('.p');b.disabled=true;try{await ok(Object.fromEntries(new FormData(e.target)));close()}catch(x){toast(x.message,1)}b.disabled=false}}
@@ -251,9 +324,9 @@ $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&cur()==='dashboard')l
 ['bell','prof'].forEach(k=>$('#'+k+'Btn').onclick=()=>{const m=$('#'+k+'Menu'),o=m.classList.contains('on');document.querySelectorAll('.menu').forEach(x=>x.classList.remove('on'));if(!o)m.classList.add('on')});
 $('#menuBtn').onclick=()=>{const a=$('#app');innerWidth<=900?a.classList.toggle('open'):a.classList.toggle('col')};
 $('#scrim').onclick=()=>$('#app').classList.remove('open');
-function theme(t){document.documentElement.dataset.theme=t;$('#themeBtn').innerHTML=`<i class="fa-solid fa-${t==='dark'?'sun':'moon'}"></i>`;try{localStorage.setItem('mp-theme',t)}catch(e){}}
+function theme(t){document.documentElement.dataset.theme=t;$('#themeBtn').innerHTML=`<i class="fa-solid fa-${t==='dark'?'sun':'moon'}" style="color:#F5A524"></i><span class="knob"></span>`;try{localStorage.setItem('mp-theme',t)}catch(e){}}
 $('#themeBtn').onclick=()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark');
-const ph=()=>$('#q').placeholder=cur()==='dashboard'?'Search patients':'Search '+cur();
+const ph=()=>$('#q').placeholder=cur()==='dashboard'?'Search patients, doctors...':'Search '+cur();
 addEventListener('hashchange',()=>{S.q='';$('#q').value='';$('#app').classList.remove('open');ph();paint()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 let st;try{st=localStorage.getItem('mp-theme')}catch(e){}
