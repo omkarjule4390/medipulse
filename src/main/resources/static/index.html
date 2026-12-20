@@ -222,8 +222,8 @@ body{background:radial-gradient(900px 380px at 15% -5%,#E3F2F8,transparent 70%),
  <div class="sp"></div>
  <button class="ib" id="themeBtn" aria-label="Switch theme"><i class="fa-solid fa-moon"></i></button>
  <div class="dd"><button class="ib" id="bellBtn" aria-label="Notifications"><i class="fa-regular fa-bell"></i><span id="dot"></span></button><div class="menu" id="bellMenu"></div></div>
- <div class="dd"><button class="prof" id="profBtn"><span class="av">A</span><span class="pn">Admin <i class="fa-solid fa-chevron-down mu"></i></span></button>
-  <div class="menu" id="profMenu"><a href="/api/export/all-data" download><i class="fa-solid fa-file-excel"></i>Download all data</a><a href="tel:108"><i class="fa-solid fa-phone"></i>Helpline 108</a></div></div>
+ <div class="dd"><button class="prof" id="profBtn"><span class="av" id="uav">A</span><span class="pn"><span id="uname">Admin</span> <i class="fa-solid fa-chevron-down mu"></i></span></button>
+  <div class="menu" id="profMenu"><a href="/api/export/all-data" download><i class="fa-solid fa-file-excel"></i>Download all data</a><a href="tel:108"><i class="fa-solid fa-phone"></i>Helpline 108</a><a href="#" data-act="logout"><i class="fa-solid fa-right-from-bracket"></i>Sign out</a></div></div>
 </header>
 <main id="view"></main>
 </div></div>
@@ -232,7 +232,7 @@ body{background:radial-gradient(900px 380px at 15% -5%,#E3F2F8,transparent 70%),
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const S={P:[],D:[],A:[],tp:0,load:true,err:null,q:'',fs:'',fg:'',fd:'',mode:'list',cal:new Date(),sel:'',wk:0,log:[]};
+const S={P:[],D:[],A:[],tp:0,load:true,err:null,q:'',fs:'',fg:'',fd:'',mode:'list',cal:new Date(),sel:'',wk:0,user:null,log:[]};
 const iso=(y,m,d)=>`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
 const T=()=>{const n=new Date();return iso(n.getFullYear(),n.getMonth(),n.getDate())};
 const addD=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d.getFullYear(),d.getMonth(),d.getDate())};
@@ -243,7 +243,7 @@ const cmp=(a,b)=>(a.appointmentDate+a.appointmentTime).localeCompare(b.appointme
 const bdg=s=>`<span class="bg s-${esc((s||'SCHEDULED').toLowerCase())}">${esc((s||'SCHEDULED').replace('_',' ').toLowerCase())}</span>`;
 function toast(m,e){const t=document.createElement('div');t.className='t'+(e?' e':'');t.textContent=m;$('#toasts').append(t);setTimeout(()=>t.remove(),3500)}
 async function api(u,o={}){const r=await fetch(u,{method:o.m||'GET',headers:o.b?{'Content-Type':'application/json'}:{},body:o.b?JSON.stringify(o.b):undefined});let j=null;try{j=await r.json()}catch(e){}
- if(!r.ok){throw new Error(r.status===404||r.status===405?`The server does not support this action (${o.m||'GET'} ${u}).`:(j&&j.message)||'Request failed ('+r.status+')')}return j}
+ if(r.status===401){location.href='/login.html';throw new Error('Session expired. Please sign in again.')}if(!r.ok){throw new Error(r.status===404||r.status===405?`The server does not support this action (${o.m||'GET'} ${u}).`:(j&&j.message)||'Request failed ('+r.status+')')}return j}
 async function all(u){let out=[],pg=0,t;for(;;){const d=(await api(u+'?size=50&page='+pg)||{}).data;const l=(d&&d.content)||(Array.isArray(d)?d:[]);out=out.concat(l);if(d&&d.content&&d.last===false&&pg<19){pg++;continue}t=d&&d.totalElements;break}return{l:out,t:t??out.length}}
 async function reload(){S.load=true;S.err=null;paint();try{const[p,d,a]=await Promise.all([all('/api/patients'),all('/api/doctors'),all('/api/appointments')]);S.P=p.l;S.tp=p.t;S.D=d.l;S.A=a.l}catch(e){S.err=e.message}S.load=false;paint()}
 const skel=()=>'<div class="card" style="padding:6px 0">'+'<div class="sk"></div>'.repeat(5)+'</div>';
@@ -261,7 +261,7 @@ function vDash(){const t=T(),up=S.A.filter(a=>a.status==='SCHEDULED'&&a.appointm
  const act=[...S.log].reverse().map(x=>({i:x.i,t:x.t,m:x.m}));const last=(l,i,f)=>{const x=[...l].sort((a,b)=>b.id-a.id)[0];if(x)act.push({i,t:f(x),m:'Latest record'})};
  last(S.A,'fa-calendar-plus',x=>`Appointment for ${pn(x)} with ${dn(x)}`);last(S.P,'fa-user-plus',x=>`Patient ${x.name} registered`);last(S.D,'fa-user-doctor',x=>`${x.name} joined as ${x.specialization}`);
  const days=wkDays(+S.wk),cnt=days.map(d=>S.A.filter(a=>a.appointmentDate===d).length),none=!S.P.length&&!S.D.length&&!S.A.length;
- return `<section class="hero"><div><h1>Welcome back, Admin! 👋</h1><p>Here's what's happening at your hospital today.</p><span class="dpill"><i class="fa-regular fa-calendar"></i>${new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})}</span></div><div class="tag">Your Health…<br>Our Priority</div><svg viewBox="0 0 120 110" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16A6A1"/><stop offset="1" stop-color="#2563EB"/></linearGradient></defs><path d="M60 100C20 70 10 40 35 25 50 17 60 28 60 35 60 28 70 17 85 25 110 40 100 70 60 100Z" fill="url(#hg)"/><path d="M30 55H48L55 40 65 70 72 55H90" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></section>
+ return `<section class="hero"><div><h1>Welcome back, ${esc((S.user&&S.user.name)||'Admin')}! 👋</h1><p>Here's what's happening at your hospital today.</p><span class="dpill"><i class="fa-regular fa-calendar"></i>${new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})}</span></div><div class="tag">Your Health…<br>Our Priority</div><svg viewBox="0 0 120 110" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16A6A1"/><stop offset="1" stop-color="#2563EB"/></linearGradient></defs><path d="M60 100C20 70 10 40 35 25 50 17 60 28 60 35 60 28 70 17 85 25 110 40 100 70 60 100Z" fill="url(#hg)"/><path d="M30 55H48L55 40 65 70 72 55H90" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></section>
  ${none?`<div class="card empty" style="margin-bottom:16px">No records yet. Add your first patient or load sample records.<br><br>${seedBtn}</div>`:''}
  <div class="stats">${st.map(s=>`<div class="card stat ${s[0]}"><div class="ic"><i class="fa-solid ${s[1]}"></i></div><div><b>${s[2]}</b><span class="mu">${s[3]}</span></div></div>`).join('')}</div>
  <div class="g2"><div class="card"><div class="ch"><h2><i class="fa-solid fa-chart-column"></i>Appointment overview</h2><select class="in" data-f="wk" aria-label="Week"><option value="-1"${+S.wk===-1?' selected':''}>Last week</option><option value="0"${+S.wk===0?' selected':''}>This week</option><option value="1"${+S.wk===1?' selected':''}>Next week</option></select></div><div class="cb">${chart(days,cnt)}${cnt.some(Boolean)?'':'<div class="mu" style="text-align:center">No appointments in this week.</div>'}</div></div>
@@ -308,6 +308,7 @@ async function seed(){toast('Adding sample records...');const H={'Content-Type':
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]'),id=b&&b.dataset.id,P=()=>S.P.find(x=>x.id==id),D=()=>S.D.find(x=>x.id==id);
  if(!b){if(!e.target.closest('.dd'))document.querySelectorAll('.menu').forEach(m=>m.classList.remove('on'));if(e.target.id==='mo')close();return}
  const a=b.dataset.act;
+ if(a==='logout'){e.preventDefault();fetch('/api/auth/logout',{method:'POST'}).finally(()=>location.href='/login.html');return}
  if(a==='close')close();else if(a==='retry')reload();else if(a==='seed')seed();
  else if(a==='add-p')fPat();else if(a==='edit-p')fPat(P());else if(a==='prof-p')profile(P());
  else if(a==='del-p'){if(confirm('Delete patient '+P().name+'?'))mut(()=>api('/api/patients/'+id,{m:'DELETE'}),'Patient deleted','fa-user-minus')}
@@ -332,6 +333,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 let st;try{st=localStorage.getItem('mp-theme')}catch(e){}
 theme(st||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 ph();reload();
+fetch('/api/auth/me').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.data){S.user=j.data;const n=j.data.name||j.data.email||'Admin';$('#uname').textContent=n;$('#uav').textContent=n.charAt(0).toUpperCase();paint()}}).catch(()=>{});
 </script>
 </body>
 </html>
