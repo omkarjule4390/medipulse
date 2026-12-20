@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in - MediPulse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Figtree',sans-serif;color:#0F2740;min-height:100vh;overflow-x:hidden;background:linear-gradient(135deg,#0A3A8C 0%,#0E7490 45%,#14B8A6 75%,#E6FAFA 100%)}
+#bubbles,#icons{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.b{position:absolute;bottom:-200px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.3);box-shadow:0 0 30px rgba(125,235,255,.25);animation:rise linear infinite}
+@keyframes rise{0%{transform:translate(0,0)}50%{transform:translate(30px,-60vh)}100%{transform:translate(-20px,-125vh)}}
+.fi{position:absolute;color:rgba(255,255,255,.55);animation:fl 7s ease-in-out infinite;text-shadow:0 0 18px rgba(255,255,255,.5)}
+@keyframes fl{50%{transform:translateY(-18px) rotate(6deg)}}
+.wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr 1fr;min-height:100vh}
+.left{padding:40px 56px;color:#fff;display:flex;flex-direction:column;gap:22px;justify-content:center}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.6rem}
+.logo i{color:#7FF0E6}
+.logo em{font-style:normal;color:#FFB59C}
+.left h1{font-size:clamp(2rem,3.6vw,3.2rem);line-height:1.1;font-weight:800}
+.left p{font-size:1.1rem;opacity:.9}
+.ill{width:min(360px,80%);animation:fl 9s ease-in-out infinite}
+.cards{display:flex;gap:12px;flex-wrap:wrap}
+.gc{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(10px);font-weight:600;font-size:.92rem;animation:fl 8s ease-in-out infinite}
+.gc:nth-child(2){animation-delay:-2s}.gc:nth-child(3){animation-delay:-4s}
+.gc i{color:#7FF0E6}
+.right{display:grid;place-items:center;padding:24px}
+.card{width:100%;max-width:430px;padding:36px 34px;border-radius:24px;background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(18px);box-shadow:0 20px 60px rgba(6,40,80,.3);animation:in .6s ease both}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}
+.card .logo{color:#0A3A8C;font-size:1.3rem;margin-bottom:18px}
+.card .logo i{color:#14B8A6}
+.card .logo em{color:#FF8A65}
+h2{font-size:1.7rem;font-weight:800}
+.sub{color:#5B6B7F;margin:4px 0 22px}
+.f{margin-bottom:16px}
+label{display:block;font-weight:600;font-size:.88rem;margin-bottom:6px}
+.iw{position:relative}
+.iw>i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#7A8CA3}
+.iw input{width:100%;padding:13px 44px;border:1.5px solid #D5DEE9;border-radius:12px;font:inherit;background:#fff;transition:.2s}
+.iw input:focus{outline:none;border-color:#14B8A6;box-shadow:0 0 0 4px rgba(20,184,166,.18)}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;width:38px;height:38px;cursor:pointer;color:#7A8CA3;border-radius:8px}
+.eye:hover{color:#0A3A8C}
+.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:.9rem}
+.row label{margin:0;font-weight:500;display:flex;gap:8px;align-items:center;cursor:pointer}
+.row input{accent-color:#14B8A6;width:16px;height:16px}
+.row a{color:#0E7490;font-weight:600;text-decoration:none;cursor:pointer;background:none;border:0;font:inherit;font-weight:600}
+.row a:hover{text-decoration:underline}
+.go{width:100%;padding:14px;border:0;border-radius:12px;color:#fff;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;background:linear-gradient(90deg,#0A3A8C,#0E7490 55%,#14B8A6);box-shadow:0 8px 20px rgba(14,116,144,.35);transition:.2s;display:flex;justify-content:center;align-items:center;gap:10px}
+.go:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(14,116,144,.45)}
+.go:disabled{opacity:.75;cursor:wait;transform:none}
+.sp{width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:s .7s linear infinite;display:none}
+.go.ld .sp{display:block}
+@keyframes s{to{transform:rotate(360deg)}}
+.msg{display:none;padding:11px 14px;border-radius:10px;font-size:.9rem;font-weight:600;margin-bottom:16px;gap:10px;align-items:center}
+.msg.on{display:flex}
+.msg.e{background:#FFE9E2;color:#B13A15;border:1px solid #FFC4B0}
+.msg.o{background:#DDF6EE;color:#13734F;border:1px solid #AEE6CF}
+.foot{text-align:center;color:#6B7B90;font-size:.8rem;margin-top:18px}
+dialog{border:0;border-radius:16px;padding:24px;max-width:380px;width:90%;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,30,60,.55)}
+dialog h3{margin-bottom:8px}
+dialog p{color:#46566B;margin-bottom:16px}
+dialog button{padding:9px 18px;border:0;border-radius:10px;background:#0E7490;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+:focus-visible{outline:2px solid #FF8A65;outline-offset:2px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.left{padding:28px 24px 8px;gap:10px}.ill,.cards,.left p{display:none}.left h1{font-size:1.6rem}.card{padding:28px 22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="bubbles" aria-hidden="true"></div>
+<div id="icons" aria-hidden="true"></div>
+<div class="wrap">
+ <section class="left">
+  <div class="logo"><i class="fa-solid fa-heart-pulse"></i><span>Medi<em>Pulse</em></span></div>
+  <h1>Your Health,<br>Our Priority.</h1>
+  <p>Smart Healthcare Management, Simplified.</p>
+  <svg class="ill" viewBox="0 0 320 260" aria-hidden="true"><circle cx="160" cy="130" r="118" fill="rgba(255,255,255,.14)"/><path d="M70 260c0-62 40-92 90-92s90 30 90 92Z" fill="#fff"/><path d="M130 168l30 44 30-44" fill="#E3F6F5"/><circle cx="160" cy="104" r="40" fill="#F4C9A8"/><path d="M118 98c4-34 28-46 52-42 24 4 36 24 32 44-10-18-24-24-42-24-18 0-30 8-42 22Z" fill="#2B3A55"/><path d="M122 176c-14 22-6 52 22 52 24 0 28-28 14-40" fill="none" stroke="#14B8A6" stroke-width="5" stroke-linecap="round"/><circle cx="144" cy="232" r="9" fill="#0E7490"/><rect x="196" y="190" width="30" height="30" rx="7" fill="#FF8A65"/><path d="M211 196v18M202 205h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="147" cy="106" r="3.5" fill="#2B3A55"/><circle cx="173" cy="106" r="3.5" fill="#2B3A55"/><path d="M150 120q10 8 20 0" fill="none" stroke="#B5694A" stroke-width="3" stroke-linecap="round"/></svg>
+  <div class="cards">
+   <div class="gc"><i class="fa-solid fa-user-injured"></i>Smart Patient Management</div>
+   <div class="gc"><i class="fa-solid fa-heart-circle-check"></i>Better Healthcare Experience</div>
+   <div class="gc"><i class="fa-solid fa-shield-halved"></i>Secure Medical Records</div>
+  </div>
+ </section>
+ <section class="right">
+  <main class="card">
+   <div class="logo"><i class="fa-solid fa-heart-pulse"></i><span>Medi<em>Pulse</em></span></div>
+   <h2>Welcome Back!</h2>
+   <p class="sub">Sign in to continue to your dashboard.</p>
+   <div class="msg" id="msg" role="alert"><i class="fa-solid fa-circle-exclamation"></i><span id="mt"></span></div>
+   <form id="fm" novalidate>
+    <div class="f"><label for="em">Email address</label><div class="iw"><i class="fa-regular fa-envelope"></i><input id="em" type="email" autocomplete="username" placeholder="you@hospital.com" required></div></div>
+    <div class="f"><label for="pw">Password</label><div class="iw"><i class="fa-solid fa-lock"></i><input id="pw" type="password" autocomplete="current-password" placeholder="Enter your password" required><button type="button" class="eye" id="eye" aria-label="Show password"><i class="fa-regular fa-eye"></i></button></div></div>
+    <div class="row"><label><input type="checkbox" id="rm">Remember me</label><button type="button" class="a" id="fg" style="color:#0E7490;background:none;border:0;cursor:pointer;font:inherit;font-weight:600">Forgot password?</button></div>
+    <button class="go" id="go"><span class="sp"></span><span id="gt">Sign in</span></button>
+   </form>
+   <div class="foot">MediPulse Hospital Management System</div>
+  </main>
+ </section>
+</div>
+<dialog id="dlg"><h3>Forgot your password?</h3><p>Password resets are handled by the system administrator. Ask them to set a new password, then sign in again.</p><button id="dc">Got it</button></dialog>
+<script>
+const $=s=>document.querySelector(s);
+const small=innerWidth<700;
+const bw=$('#bubbles');
+for(let i=0;i<(small?9:18);i++){const d=document.createElement('span'),z=30+Math.random()*(small?90:150);d.className='b';d.style.cssText=`width:${z}px;height:${z}px;left:${Math.random()*100}%;animation-duration:${16+Math.random()*18}s;animation-delay:-${Math.random()*30}s`;bw.append(d)}
+[['fa-heart',8,12],['fa-stethoscope',70,8],['fa-hospital',14,68],['fa-pills',46,86],['fa-plus',88,60]].forEach(([c,x,y],i)=>{if(small&&i>2)return;const e=document.createElement('i');e.className='fi fa-solid '+c;e.style.cssText=`left:${x}%;top:${y}%;font-size:${26+i*4}px;animation-delay:-${i*1.3}s`;$('#icons').append(e)});
+function show(t,ok){const m=$('#msg');m.className='msg on '+(ok?'o':'e');m.querySelector('i').className='fa-solid '+(ok?'fa-circle-check':'fa-circle-exclamation');$('#mt').textContent=t}
+$('#eye').onclick=()=>{const p=$('#pw'),h=p.type==='password';p.type=h?'text':'password';$('#eye').innerHTML=`<i class="fa-regular fa-eye${h?'-slash':''}"></i>`;$('#eye').setAttribute('aria-label',h?'Hide password':'Show password')};
+$('#fg').onclick=()=>$('#dlg').showModal();$('#dc').onclick=()=>$('#dlg').close();
+try{const e=localStorage.getItem('mp-email');if(e){$('#em').value=e;$('#rm').checked=true}}catch(x){}
+fetch('/api/auth/me').then(r=>{if(r.ok)location.replace('/')}).catch(()=>{});
+$('#fm').onsubmit=async e=>{e.preventDefault();const em=$('#em').value.trim(),pw=$('#pw').value;
+ if(!em||!pw){show('Please enter your email and password.');return}
+ if(!/^\S+@\S+\.\S+$/.test(em)){show('Please enter a valid email address.');return}
+ const b=$('#go');b.disabled=true;b.classList.add('ld');$('#gt').textContent='Signing in...';$('#msg').className='msg';
+ try{const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,password:pw,remember:$('#rm').checked})});
+  let j=null;try{j=await r.json()}catch(x){}
+  if(r.ok){try{$('#rm').checked?localStorage.setItem('mp-email',em):localStorage.removeItem('mp-email')}catch(x){}show('Signed in. Redirecting to your dashboard...',1);setTimeout(()=>location.replace('/'),500);return}
+  show(r.status===401?'Incorrect email or password.':(j&&j.message)||'Something went wrong on the server. Please try again.')
+ }catch(x){show('Cannot reach the server. Check your connection and try again.')}
+ b.disabled=false;b.classList.remove('ld');$('#gt').textContent='Sign in'};
+</script>
+</body>
+</html>
