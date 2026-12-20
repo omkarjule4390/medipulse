@@ -21,7 +21,7 @@ public class ExportController {
 
     // He tables Excel madhe yeu naye (login/password tables asatil tar tyanche nav ithe taak)
     private static final Set<String> SKIP =
-            Set.of("flyway_schema_history", "users", "user_roles", "roles");
+            Set.of("flyway_schema_history", "users", "user_roles", "roles", "app_users");
 
     private final JdbcTemplate jdbc;
 
